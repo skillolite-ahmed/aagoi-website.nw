@@ -13,15 +13,52 @@ import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
   useEffect(() => {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    const revealTargets = document.querySelectorAll(
+      'main > section:not(#home) h2, .service-card, .audience-card, .payment-card, .contact-card',
+    );
+    const motionSections = document.querySelectorAll('.hero-section, #values');
+
     const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.add('entered');
-        observer.unobserve(entry.target);
+      for (const entry of entries) {
+        if (entry.target.matches('.hero-section, #values')) {
+          const wasPaused = entry.target.classList.contains('motion-paused');
+          const shouldPause = !entry.isIntersecting || (
+            wasPaused ? entry.intersectionRatio < 0.02 : entry.intersectionRatio <= 0.005
+          );
+          entry.target.classList.toggle(
+            'motion-paused',
+            shouldPause,
+          );
+          continue;
+        }
+
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+          entry.target.classList.add('entered');
+        } else if (!entry.isIntersecting) {
+          entry.target.classList.remove('entered');
+        }
       }
-    }, { threshold: 0.12 });
-    document.querySelectorAll('main > section:not(#home) h2, .service-card, .audience-card, .payment-card, .contact-card').forEach(element => observer.observe(element));
-    return () => observer.disconnect();
+    }, { threshold: [0, 0.005, 0.02, 0.12] });
+
+    for (const section of motionSections) {
+      section.classList.add('motion-paused');
+      observer.observe(section);
+    }
+    revealTargets.forEach((element) => observer.observe(element));
+
+    const updateDocumentVisibility = () => {
+      document.documentElement.classList.toggle('is-document-hidden', document.hidden);
+    };
+    updateDocumentVisibility();
+    document.addEventListener('visibilitychange', updateDocumentVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', updateDocumentVisibility);
+      document.documentElement.classList.remove('is-document-hidden');
+    };
   }, []);
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F9FC] text-[#152D46] selection:bg-[#1269A8] selection:text-white">
