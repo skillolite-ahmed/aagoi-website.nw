@@ -12,6 +12,8 @@ import {
   CheckSquare,
   Bell,
   Lock,
+  Search,
+  ArrowRight,
 } from 'lucide-react';
 import { siteConfig } from '../config/site';
 
@@ -108,6 +110,24 @@ export const EarlyAccess: React.FC = () => {
             </p>
           </div>
 
+          <div className="collaboration-overview" role="group" aria-label="Aagoi's groundwork and your participation">
+            <div className="collaboration-side">
+              <span className="collaboration-icon"><Search size={20} aria-hidden="true" /></span>
+              <div>
+                <h3>Aagoi&apos;s groundwork</h3>
+                <p>Research, preparation and coordination</p>
+              </div>
+            </div>
+            <div className="collaboration-connector" aria-hidden="true"><ArrowRight size={20} /></div>
+            <div className="collaboration-side collaboration-side-client">
+              <span className="collaboration-icon"><UserCheck size={20} aria-hidden="true" /></span>
+              <div>
+                <h3>Your participation</h3>
+                <p>Review opportunities, share feedback and respond when action is needed</p>
+              </div>
+            </div>
+          </div>
+
           {/* Clean 4 Participation Responsibility Cards */}
           <div className="participation-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 max-w-6xl mx-auto mb-12">
             {participationPoints.map((point, idx) => {
@@ -148,9 +168,20 @@ export const EarlyAccess: React.FC = () => {
                 </p>
               </div>
             </div>
+            <div className="commitment-visual" aria-hidden="true">
+              <svg viewBox="0 0 170 128" fill="none">
+                <circle cx="85" cy="64" r="44" className="commitment-orbit" />
+                <circle cx="85" cy="64" r="32" className="commitment-clock-face" />
+                <path d="M85 43v22l15 9" className="commitment-clock-hands" />
+                <circle cx="85" cy="64" r="3" className="commitment-clock-center" />
+                <path d="M28 105h38M104 105h38" className="commitment-connection" />
+                <circle cx="22" cy="105" r="6" className="commitment-node" />
+                <circle cx="148" cy="105" r="6" className="commitment-node" />
+              </svg>
+            </div>
           </div>
 
-          <section className="payment-journey" aria-labelledby="payment-journey-title">
+          <section id="payment-model" className="payment-journey" aria-labelledby="payment-journey-title">
             <header className="payment-journey-header">
               <span className="payment-journey-eyebrow">A clear, milestone-based approach</span>
               <h3 id="payment-journey-title">Transparent, Outcome-Aligned Payment Model</h3>
@@ -236,7 +267,8 @@ export const EarlyAccess: React.FC = () => {
             </p>
 
             {/* Three-step application flow */}
-            <div className="application-grid grid grid-cols-1 lg:grid-cols-3 gap-4 mb-12 relative z-10 text-left">
+            <div className="application-grid grid grid-cols-1 xl:grid-cols-3 gap-4 mb-12 relative z-10 text-left">
+              <div className="application-journey-track" aria-hidden="true" />
               {applicationSteps.map((step) => {
                 const Icon = step.icon;
                 return (
@@ -244,6 +276,7 @@ export const EarlyAccess: React.FC = () => {
                     key={step.num}
                     className="application-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between"
                   >
+                    <span className="application-step-node" aria-hidden="true">{step.num}</span>
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <div className="w-10 h-10 rounded-xl bg-[#1269A8]/10 text-[#1269A8] flex items-center justify-center">

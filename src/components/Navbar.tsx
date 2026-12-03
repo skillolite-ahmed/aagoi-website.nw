@@ -29,7 +29,7 @@ export const Navbar: React.FC = () => {
     const closeOutside = (event: PointerEvent) => {
       if (event.target instanceof Node && !headerRef.current?.contains(event.target)) setMobileMenuOpen(false);
     };
-    const desktop = window.matchMedia('(min-width: 1024px)');
+    const desktop = window.matchMedia('(min-width: 1280px)');
     const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
     document.addEventListener('keydown', closeOnEscape);
     document.addEventListener('pointerdown', closeOutside);
@@ -66,7 +66,7 @@ export const Navbar: React.FC = () => {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav aria-label="Main navigation" className="hidden xl:flex items-center gap-1 xl:gap-2">
             {siteConfig.navItems.map((item) => (
               <a
                 key={item.label}
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Desktop Primary CTA Button */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             <a
               href={siteConfig.forms.client}
               target="_blank"
@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex lg:hidden">
+          <div className="flex xl:hidden">
             <button
               type="button"
               ref={menuButton}
@@ -111,7 +111,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-drawer lg:hidden bg-white border-b border-[#E5EAF0] shadow-lg">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-drawer xl:hidden bg-white border-b border-[#E5EAF0] shadow-lg">
           <div className="px-4 pt-3 pb-6 space-y-2">
             {siteConfig.navItems.map((item) => (
               <a

@@ -16,13 +16,14 @@ export const App: React.FC = () => {
     if (!('IntersectionObserver' in window)) return;
 
     const revealTargets = document.querySelectorAll(
-      'main > section:not(#home) h2, .service-card, .audience-card, .payment-card, .contact-card',
+      'main > section:not(#home) h2, .service-card, .audience-card, .participation-card, .payment-card, .application-card, .contact-card',
     );
-    const motionSections = document.querySelectorAll('.hero-section, #values, .payment-journey');
+    const motionSectionSelector = '.hero-section, #approach, #problem, #values, #difference, .payment-journey';
+    const motionSections = document.querySelectorAll(motionSectionSelector);
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target.matches('.hero-section, #values, .payment-journey')) {
+        if (entry.target.matches(motionSectionSelector)) {
           const wasPaused = entry.target.classList.contains('motion-paused');
           const shouldPause = !entry.isIntersecting || (
             wasPaused ? entry.intersectionRatio < 0.02 : entry.intersectionRatio <= 0.005

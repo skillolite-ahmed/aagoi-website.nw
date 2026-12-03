@@ -50,6 +50,11 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <a href="#payment-model" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
+                  Payment Model
+                </a>
+              </li>
+              <li>
                 <a href="#difference" className="text-slate-400 hover:text-white transition-colors focus:outline-none focus:ring-1 focus:ring-[#1686D9] rounded">
                   What Makes Us Different
                 </a>

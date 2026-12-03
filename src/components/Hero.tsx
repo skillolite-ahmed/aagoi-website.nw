@@ -34,7 +34,7 @@ export const Hero: React.FC = () => {
             {/* Status badges */}
             <div className="inline-flex flex-wrap items-center gap-2.5 mb-6">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#1269A8]/20 text-[#60AADE] border border-[#1269A8]/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#60AADE] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#60AADE] animate-pulse motion-animation" />
                 EARLY ACCESS
               </span>
               <span className="text-xs font-semibold tracking-wider uppercase text-slate-300 bg-white/5 px-3 py-1 rounded-full border border-white/10">
@@ -119,8 +119,10 @@ export const Hero: React.FC = () => {
                 </defs>
                 <circle cx="240" cy="210" r="112" stroke="#60AADE" strokeOpacity=".18" strokeDasharray="3 8"/>
                 <circle cx="240" cy="210" r="76" stroke="#60AADE" strokeOpacity=".28"/>
+                <circle className="eco-orbit eco-orbit-one motion-animation" cx="240" cy="210" r="148" stroke="#60AADE" strokeOpacity=".16" strokeDasharray="2 12"/>
+                <circle className="eco-orbit eco-orbit-two motion-animation" cx="240" cy="210" r="91" stroke="#3DCCC7" strokeOpacity=".14" strokeDasharray="1 9"/>
                 {['M100 74 H185 Q205 74 205 95 V170 Q205 185 240 210', 'M380 74 H295 Q275 74 275 95 V170 Q275 185 240 210', 'M100 346 H185 Q205 346 205 325 V250 Q205 235 240 210', 'M380 346 H295 Q275 346 275 325 V250 Q275 235 240 210'].map((d) => (
-                  <g key={d}><path d={d} stroke="#365b78" strokeWidth="1.5"/><path d={d} className="eco-flow" stroke="url(#eco-line)" strokeWidth="2" strokeDasharray="7 17"/></g>
+                  <g key={d}><path d={d} stroke="#365b78" strokeWidth="1.5"/><path d={d} className="eco-flow motion-animation" stroke="url(#eco-line)" strokeWidth="2" strokeDasharray="7 17"/></g>
                 ))}
               </svg>
               <div className="eco-core"><img src="/aagoi-logo-white.png" alt=""/><span>CAREER SUPPORT</span></div>
@@ -133,7 +135,7 @@ export const Hero: React.FC = () => {
                 <div key={title} className={`eco-node eco-node-${i + 1}`}>
                   <span className="eco-icon"><Icon size={19} strokeWidth={1.7}/></span>
                   <span className="eco-node-label">{title}</span>
-                  <span className="eco-dot"/>
+                  <span className="eco-dot motion-animation"/>
                 </div>
               ))}
             </div>
