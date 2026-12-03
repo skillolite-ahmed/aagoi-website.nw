@@ -1,4 +1,12 @@
 import React from 'react';
+import { Eye, BadgeCheck, Scale, ClipboardCheck } from 'lucide-react';
+
+const principles = [
+  { title: 'Honesty', icon: Eye },
+  { title: 'Integrity', icon: BadgeCheck },
+  { title: 'Fairness', icon: Scale },
+  { title: 'Accountability', icon: ClipboardCheck },
+];
 
 export const EthicalFoundation: React.FC = () => {
   return (
@@ -22,6 +30,15 @@ export const EthicalFoundation: React.FC = () => {
           <p className="text-base sm:text-lg text-[#526477] leading-relaxed">
             These principles guide our business decisions, operations, partnerships and the solutions we build. We believe that trust, responsibility and integrity are fundamental to building something meaningful and lasting.
           </p>
+
+          <ul className="ethics-principles" aria-label="Aagoi's guiding principles">
+            {principles.map(({ title, icon: Icon }) => (
+              <li key={title}>
+                <Icon size={19} aria-hidden="true" />
+                <span>{title}</span>
+              </li>
+            ))}
+          </ul>
 
           {/* Closing Statement */}
           <div className="pt-4">

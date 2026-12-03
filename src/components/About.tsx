@@ -35,6 +35,19 @@ export const About: React.FC = () => {
           {/* Column A: Without a Clear Strategy */}
           <div className="comparison-card bg-[#F7F9FC] border border-[#E5EAF0] rounded-2xl p-5 sm:p-9 flex flex-col justify-between">
             <div>
+              <div className="comparison-visual comparison-visual-unfocused" aria-hidden="true">
+                <svg viewBox="0 0 440 110" fill="none">
+                  <path d="M46 74 128 25M128 25l80 58M208 83l88-54M296 29l96 53M46 74l162 9M128 25l168 4" className="comparison-scatter-line" />
+                  <rect x="26" y="59" width="48" height="28" rx="7" className="comparison-scatter-card" />
+                  <rect x="104" y="11" width="48" height="28" rx="7" className="comparison-scatter-card" />
+                  <rect x="185" y="69" width="48" height="28" rx="7" className="comparison-scatter-card" />
+                  <rect x="273" y="15" width="48" height="28" rx="7" className="comparison-scatter-card" />
+                  <rect x="369" y="68" width="48" height="28" rx="7" className="comparison-scatter-card" />
+                  <circle cx="128" cy="25" r="4" className="comparison-scatter-node" />
+                  <circle cx="208" cy="83" r="4" className="comparison-scatter-node" />
+                  <circle cx="296" cy="29" r="4" className="comparison-scatter-node" />
+                </svg>
+              </div>
               <div className="comparison-labels flex flex-wrap items-center gap-2 justify-between mb-6">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#526477]">
                   WITHOUT A CLEAR STRATEGY
@@ -62,10 +75,18 @@ export const About: React.FC = () => {
 
           {/* Column B: With Aagoi */}
           <div className="comparison-card comparison-positive bg-gradient-to-br from-white via-white to-[#F0F6FB] border-2 border-[#1269A8] rounded-2xl p-5 sm:p-9 flex flex-col justify-between relative shadow-sm">
-            <div className="absolute -top-3 right-8 bg-[#1269A8] text-white text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider shadow-xs">
-              WITH AAGOI
-            </div>
             <div>
+              <div className="comparison-visual comparison-visual-structured" aria-hidden="true">
+                <svg viewBox="0 0 440 110" fill="none">
+                  <path d="M80 55h100M180 55h80M260 55h100" className="comparison-flow motion-animation" />
+                  <rect x="42" y="34" width="76" height="42" rx="12" className="comparison-structured-card" />
+                  <rect x="182" y="27" width="76" height="56" rx="16" className="comparison-structured-hub" />
+                  <rect x="322" y="34" width="76" height="42" rx="12" className="comparison-structured-card" />
+                  <circle cx="80" cy="55" r="5" className="comparison-structured-node" />
+                  <circle cx="220" cy="55" r="6" className="comparison-structured-node motion-animation" />
+                  <circle cx="360" cy="55" r="5" className="comparison-structured-node" />
+                </svg>
+              </div>
               <div className="comparison-labels flex flex-wrap items-center gap-2 justify-between mb-6">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#1269A8]">
                   WITH AAGOI
