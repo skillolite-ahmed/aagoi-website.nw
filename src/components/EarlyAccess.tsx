@@ -4,7 +4,7 @@ import {
   ShieldCheck,
   UserCheck,
   Clock,
-  CheckCircle2,
+  Briefcase,
   FileText,
   MessageSquare,
   Sparkles,
@@ -59,6 +59,33 @@ const applicationSteps = [
     description:
       'If you decide to proceed, we privately share a detailed career assessment. After reviewing your profile and confirming alignment, we move forward with onboarding where appropriate.',
     icon: Sparkles,
+  },
+];
+
+const paymentMilestones = [
+  {
+    number: '01',
+    title: 'No Upfront Payment',
+    description: 'No payment is required to begin. We evaluate and initiate your career support without upfront commitments.',
+    icon: ShieldCheck,
+    summary: '₹0',
+    summaryLabel: 'Upfront payment only',
+  },
+  {
+    number: '02',
+    title: 'First Qualifying Interview',
+    description: 'A small, pre-agreed contribution is payable only after your first qualifying interview occurs.',
+    icon: MessageSquare,
+    summary: 'Pre-agreed contribution',
+    summaryLabel: '',
+  },
+  {
+    number: '03',
+    title: 'Successful Hiring',
+    description: 'The remaining agreed service fee is payable only after you are successfully hired.',
+    icon: Briefcase,
+    summary: 'Remaining agreed service fee',
+    summaryLabel: '',
   },
 ];
 
@@ -123,67 +150,64 @@ export const EarlyAccess: React.FC = () => {
             </div>
           </div>
 
-          {/* Transparent Payment Model — 3 Equal Columns on Desktop, >= 14px Text */}
-          <div className="max-w-4xl mx-auto participation-card bg-[#F7F9FC] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center gap-2.5 mb-3">
-              <ShieldCheck className="w-5 h-5 text-[#1269A8]" />
-              <h4 className="text-lg font-bold text-[#152D46]">
-                Transparent, Outcome-Aligned Payment Model
-              </h4>
-            </div>
-
-            <p className="text-sm sm:text-base text-[#526477] leading-relaxed mb-6">
-              We believe professional trust begins with clear, honest terms. Our payment structure is aligned with real milestones rather than speculative upfront costs:
-            </p>
-
-            <div className="payment-grid grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
-              <div className="payment-card bg-white rounded-xl p-5 border border-[#E5EAF0] shadow-2xs flex flex-col justify-between">
-                <div>
-                  <div className="font-bold text-[#152D46] text-base mb-2 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#17A6A0] shrink-0" />
-                    <span>No Upfront Payment</span>
-                  </div>
-                  <p className="text-sm text-[#526477] leading-relaxed">
-                    No payment is required to begin. We evaluate and initiate your career support without upfront commitments.
-                  </p>
-                </div>
-              </div>
-
-              <div className="payment-card bg-white rounded-xl p-5 border border-[#E5EAF0] shadow-2xs flex flex-col justify-between">
-                <div>
-                  <div className="font-bold text-[#152D46] text-base mb-2 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#17A6A0] shrink-0" />
-                    <span>First Qualifying Interview</span>
-                  </div>
-                  <p className="text-sm text-[#526477] leading-relaxed">
-                    A small, pre-agreed contribution is payable only after your first qualifying interview occurs.
-                  </p>
-                </div>
-              </div>
-
-              <div className="payment-card bg-white rounded-xl p-5 border border-[#E5EAF0] shadow-2xs flex flex-col justify-between">
-                <div>
-                  <div className="font-bold text-[#152D46] text-base mb-2 flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#17A6A0] shrink-0" />
-                    <span>Successful Hiring</span>
-                  </div>
-                  <p className="text-sm text-[#526477] leading-relaxed">
-                    The remaining agreed service fee is payable only after you are successfully hired.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Disclaimer & Notice — Must be at least 14px (text-sm) */}
-            <div className="pt-6 border-t border-[#E5EAF0] space-y-3 text-sm text-[#526477] leading-relaxed">
+          <section className="payment-journey" aria-labelledby="payment-journey-title">
+            <header className="payment-journey-header">
+              <span className="payment-journey-eyebrow">A clear, milestone-based approach</span>
+              <h3 id="payment-journey-title">Transparent, Outcome-Aligned Payment Model</h3>
               <p>
-                <strong className="text-[#152D46]">Full Clarity Upfront:</strong> Exact contribution amounts, qualifying interview conditions, payment triggers, and applicable exceptions are explained and agreed upon before you decide to join.
+                We believe professional trust begins with clear, honest terms. Our payment structure is aligned with real milestones rather than speculative upfront costs:
               </p>
-              <p className="italic text-[#526477]">
-                <strong className="text-[#152D46] not-italic">Responsible Notice:</strong> Aagoi does not guarantee interviews, job offers, or specific hiring outcomes. We provide structured direction, profile positioning, and individual guidance to support your career trajectory.
-              </p>
+            </header>
+
+            <div className="payment-timeline">
+              <div className="payment-timeline-track" aria-hidden="true">
+                <span className="payment-timeline-particle" />
+              </div>
+              <ol className="payment-grid" aria-label="Payment milestones">
+                {paymentMilestones.map((milestone) => {
+                  const Icon = milestone.icon;
+                  return (
+                    <li className="payment-card" key={milestone.number}>
+                      <span className="payment-journey-node" aria-hidden="true">
+                        {milestone.number}
+                      </span>
+                      <div className="payment-card-heading">
+                        <div className="payment-card-icon">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <div>
+                          <span className="payment-card-stage">Milestone {milestone.number}</span>
+                          <h4>{milestone.title}</h4>
+                        </div>
+                      </div>
+                      <div className={`payment-card-summary${milestone.number === '01' ? ' payment-card-summary-upfront' : ''}`}>
+                        <span className="payment-card-summary-value">{milestone.summary}</span>
+                        {milestone.summaryLabel && (
+                          <span className="payment-card-summary-label">{milestone.summaryLabel}</span>
+                        )}
+                      </div>
+                      <p>{milestone.description}</p>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
-          </div>
+
+            <aside className="payment-trust-area" aria-labelledby="payment-trust-title">
+              <div className="payment-trust-heading">
+                <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                <h4 id="payment-trust-title">Payment Terms &amp; Transparency</h4>
+              </div>
+              <div className="payment-trust-copy">
+                <p>
+                  <strong>Full Clarity Upfront:</strong> Exact contribution amounts, qualifying interview conditions, payment triggers, and applicable exceptions are explained and agreed upon before you decide to join.
+                </p>
+                <p>
+                  <strong>Responsible Notice:</strong> Aagoi does not guarantee interviews, job offers, or specific hiring outcomes. We provide structured direction, profile positioning, and individual guidance to support your career trajectory.
+                </p>
+              </div>
+            </aside>
+          </section>
         </div>
       </section>
 

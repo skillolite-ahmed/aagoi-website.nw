@@ -18,11 +18,11 @@ export const App: React.FC = () => {
     const revealTargets = document.querySelectorAll(
       'main > section:not(#home) h2, .service-card, .audience-card, .payment-card, .contact-card',
     );
-    const motionSections = document.querySelectorAll('.hero-section, #values');
+    const motionSections = document.querySelectorAll('.hero-section, #values, .payment-journey');
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.target.matches('.hero-section, #values')) {
+        if (entry.target.matches('.hero-section, #values, .payment-journey')) {
           const wasPaused = entry.target.classList.contains('motion-paused');
           const shouldPause = !entry.isIntersecting || (
             wasPaused ? entry.intersectionRatio < 0.02 : entry.intersectionRatio <= 0.005
